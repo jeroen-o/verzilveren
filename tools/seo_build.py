@@ -118,6 +118,18 @@ def main():
          '<p>Bij rente bijschrijven groeit de schuld door rente op rente. Of je dan een restschuld kunt overhouden, hangt af van de voorwaarden:</p>' + lijst('restschuld')),
         ('Wat gebeurt er bij overlijden?',
          lijst('overlijden')),
+        ('Wat zijn sale-and-leaseback, erfpacht en viager?',
+         '<p>Naast een hypotheek zijn er constructies van vastgoedpartijen waarmee je overwaarde vrijmaakt. '
+         'Dit zijn geen hypotheken en ze staan niet in deze vergelijking.</p><ul>'
+         '<li><b>Sale-and-leaseback:</b> je verkoopt je woning aan een investeerder en huurt hem daarna terug. '
+         'Je bent geen eigenaar meer en betaalt huur, die kan stijgen.</li>'
+         '<li><b>Erfpacht:</b> je verkoopt de grond onder je woning en betaalt daarna een jaarlijkse vergoeding (canon) voor het gebruik van die grond.</li>'
+         '<li><b>Viager:</b> je verkoopt je woning en mag er blijven wonen. Je krijgt een bedrag ineens, een maandelijkse uitkering of beide. '
+         'Omdat je blijft wonen, ligt de prijs onder de marktwaarde.</li></ul>'
+         '<p>Deze constructies vallen niet altijd onder het financiële toezicht. Je hebt dan mogelijk minder wettelijke bescherming. '
+         'Kijk vóór een keuze naar de gevolgen voor je inkomen en de betaalbaarheid op lange termijn, je woonzekerheid, wie eigenaar is, '
+         'je vermogen en belastingen, toekomstige zorg- of verhuiswensen, de positie van een achterblijvende partner en je nalatenschap. '
+         f'<a href="{ADVISEUR}">Een Erkend Hypothecair Planner</a> kan die gevolgen voor je op een rij zetten.</p>'),
         ('Heb ik advies nodig bij het verzilveren van mijn woning?',
          '<p>Deze vergelijking is informatie en geen advies. Een verzilverhypotheek heeft gevolgen voor je vermogen, je erfgenamen '
          'en je mogelijkheden om later te verhuizen of zorg te betalen. Een Erkend Hypothecair Planner kijkt naar je hele situatie. '
@@ -149,8 +161,10 @@ def main():
               f'  <a class="adviesknop" href="{ADVISEUR}">Zoek een adviseur bij de NVHP</a>\n</aside>')
     s = blok(s, 'ADVIES', advies, '</div></header>')
     kassa = (f'<aside class="kassablok" aria-label="Kassa-uitzending">\n'
-             f'  <p><b>Heb je dit gezien?</b> Kassa (BNNVARA) besteedde aandacht aan dit onderwerp. '
-             f'Het fragment begint op minuut 34.</p>\n'
+             f'  <p><b>Heb je dit gezien?</b> Kassa (BNNVARA) en Het Financieele Dagblad besteedden aandacht aan andere manieren '
+             f'om overwaarde te verzilveren, zoals sale-and-leaseback, erfpacht en viager. Die kunnen aantrekkelijk lijken, '
+             f'maar brengen financiële, juridische en fiscale risico\'s mee. Ze vallen niet altijd onder financieel toezicht, '
+             f'waardoor je minder wettelijke bescherming kunt hebben. Het Kassa-fragment begint op minuut 34.</p>\n'
              f'  <a class="kassalink" href="{KASSA}" target="_blank" rel="noopener">Bekijk Kassa op NPO Start (vanaf 34:00)</a>\n</aside>')
     s = blok(s, 'KASSA', kassa, '</div></header>')
     s = blok(s, 'VOETADVIES',
@@ -175,6 +189,7 @@ def main():
 .faq summary{cursor:pointer;list-style-position:inside}
 .faq summary h3{display:inline;font-size:1.08rem;margin:0}
 .faqtekst{padding:6px 4px 2px;max-width:75ch}
+.faqtekst b{font-weight:700;color:var(--navy)}
 .faqtekst ul{margin:6px 0 0;padding-left:20px}.faqtekst li{margin-bottom:4px}
 .faqtekst a,.voetadvies a{color:inherit;text-decoration:underline}
 .voetadvies{margin:0 0 14px;font-size:.9rem;opacity:.9}
@@ -247,7 +262,7 @@ select{max-width:100%}
             f'> Overzicht van alle hypotheken in Nederland waarmee senioren overwaarde uit hun koopwoning kunnen opnemen zonder te verhuizen. '
             f'Onderdeel van het NVHP-thema Verzilveren. Peildatum {meta["peildatum"]}. Informatie, geen advies; de offerte en de voorwaarden van de aanbieder zijn leidend.', '',
             '## Pagina\'s', f'- [Vergelijkingstool]({SITE}): filters, vergelijking naast elkaar en veelgestelde vragen',
-            f'- [NVHP-thema Verzilveren]({THEMA})', f'- [Zoek een Erkend Hypothecair Planner]({ADVISEUR})', f'- [Kassa (BNNVARA) op NPO Start, fragment vanaf minuut 34]({KASSA})', '',
+            f'- [NVHP-thema Verzilveren]({THEMA})', f'- [Zoek een Erkend Hypothecair Planner]({ADVISEUR})', f'- [Kassa (BNNVARA) op NPO Start, fragment vanaf minuut 34 over alternatieve constructies om overwaarde te verzilveren (sale-and-leaseback, erfpacht, viager)]({KASSA})', '',
             '## Soorten']
     llms += [f"- **{c['naam']}**: {c['uitleg']}" for c in cat.values()]
     llms += ['', '## Aanbod']
