@@ -17,6 +17,7 @@ SITE = 'https://woningverzilveraar.nl/'
 NVHP = 'https://www.hypothecairplanner.nl/'
 THEMA = 'https://www.hypothecairplanner.nl/themas/verzilveren-overwaarde-opnemen'
 ADVISEUR = 'https://www.hypothecairplanner.nl/zoek-een-hypotheekadviseur-voor-het-beste-advies'
+KASSA = 'https://npo.nl/start/video/kassa_787'
 LOGO = SITE + 'assets/nvhp-logo.png'
 
 TITEL = 'Woning verzilveren: verzilverhypotheken vergelijken | NVHP'
@@ -147,6 +148,11 @@ def main():
               f'je wensen en je erfgenamen. Laat je adviseren door een Erkend Hypothecair Planner.</p>\n'
               f'  <a class="adviesknop" href="{ADVISEUR}">Zoek een adviseur bij de NVHP</a>\n</aside>')
     s = blok(s, 'ADVIES', advies, '</div></header>')
+    kassa = (f'<aside class="kassablok" aria-label="Kassa-uitzending">\n'
+             f'  <p><b>Heb je dit gezien?</b> Kassa (BNNVARA) besteedde aandacht aan dit onderwerp. '
+             f'Het fragment begint op minuut 34.</p>\n'
+             f'  <a class="kassalink" href="{KASSA}" target="_blank" rel="noopener">Bekijk Kassa op NPO Start (vanaf 34:00)</a>\n</aside>')
+    s = blok(s, 'KASSA', kassa, '</div></header>')
     s = blok(s, 'VOETADVIES',
              f'<p class="voetadvies">Deze pagina is informatie en geen advies. De offerte en de voorwaarden van de aanbieder zijn leidend. '
              f'<a href="{ADVISEUR}">Zoek een Erkend Hypothecair Planner</a></p>', '<div class="foot-bottom">')
@@ -156,6 +162,12 @@ def main():
 .adviesblok b{color:var(--navy);font-weight:700}
 .adviesknop{display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;border-radius:4px;background:var(--accent-text);color:#fff!important;font-weight:600;text-decoration:none;white-space:nowrap}
 .adviesknop:hover{background:var(--navy)}
+.kassablok{margin-top:12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding:12px 20px;background:var(--card);border:1px solid var(--line);border-radius:8px}
+.kassablok p{margin:0;flex:1 1 320px;min-width:0;color:var(--ink);max-width:70ch}
+.kassablok b{color:var(--navy);font-weight:700}
+.kassalink{color:var(--accent-text);font-weight:600;text-decoration:underline;text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center}
+.kassalink:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media print{.kassablok{display:none}}
 .adviesknop:focus-visible,.faq summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 @media(max-width:480px){.adviesknop{width:100%;justify-content:center;white-space:normal;text-align:center}}
 .faq{max-width:900px}
@@ -235,7 +247,7 @@ select{max-width:100%}
             f'> Overzicht van alle hypotheken in Nederland waarmee senioren overwaarde uit hun koopwoning kunnen opnemen zonder te verhuizen. '
             f'Onderdeel van het NVHP-thema Verzilveren. Peildatum {meta["peildatum"]}. Informatie, geen advies; de offerte en de voorwaarden van de aanbieder zijn leidend.', '',
             '## Pagina\'s', f'- [Vergelijkingstool]({SITE}): filters, vergelijking naast elkaar en veelgestelde vragen',
-            f'- [NVHP-thema Verzilveren]({THEMA})', f'- [Zoek een Erkend Hypothecair Planner]({ADVISEUR})', '',
+            f'- [NVHP-thema Verzilveren]({THEMA})', f'- [Zoek een Erkend Hypothecair Planner]({ADVISEUR})', f'- [Kassa (BNNVARA) op NPO Start, fragment vanaf minuut 34]({KASSA})', '',
             '## Soorten']
     llms += [f"- **{c['naam']}**: {c['uitleg']}" for c in cat.values()]
     llms += ['', '## Aanbod']
