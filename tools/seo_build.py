@@ -126,7 +126,7 @@ def main():
          '<li><b>Erfpacht:</b> je verkoopt de grond onder je woning en betaalt daarna een jaarlijkse vergoeding (canon) voor het gebruik van die grond.</li>'
          '<li><b>Viager:</b> je verkoopt je woning en mag er blijven wonen. Je krijgt een bedrag ineens, een maandelijkse uitkering of beide. '
          'Omdat je blijft wonen, ligt de prijs onder de marktwaarde.</li></ul>'
-         '<p>Deze constructies vallen niet altijd onder het financiële toezicht. Je hebt dan mogelijk minder wettelijke bescherming. '
+         '<p>Deze constructies vallen niet altijd onder het financiële toezicht. Je hebt dan mogelijk minder wettelijke bescherming. De AFM onderzoekt deze groeiende markt. '
          'Kijk vóór een keuze naar de gevolgen voor je inkomen en de betaalbaarheid op lange termijn, je woonzekerheid, wie eigenaar is, '
          'je vermogen en belastingen, toekomstige zorg- of verhuiswensen, de positie van een achterblijvende partner en je nalatenschap. '
          f'<a href="{ADVISEUR}">Een Erkend Hypothecair Planner</a> kan die gevolgen voor je op een rij zetten.</p>'),
@@ -164,7 +164,7 @@ def main():
              f'  <p><b>Heb je dit gezien?</b> Kassa (BNNVARA) en Het Financieele Dagblad besteedden aandacht aan andere manieren '
              f'om overwaarde te verzilveren, zoals sale-and-leaseback, erfpacht en viager. Die kunnen aantrekkelijk lijken, '
              f'maar brengen financiële, juridische en fiscale risico\'s mee. Ze vallen niet altijd onder financieel toezicht, '
-             f'waardoor je minder wettelijke bescherming kunt hebben. Het Kassa-fragment begint op minuut 34.</p>\n'
+             f'waardoor je minder wettelijke bescherming kunt hebben. De AFM onderzoekt deze groeiende markt. Het Kassa-fragment begint op minuut 34.</p>\n'
              f'  <a class="kassalink" href="{KASSA}" target="_blank" rel="noopener">Bekijk Kassa op NPO Start (vanaf 34:00)</a>\n</aside>')
     s = blok(s, 'KASSA', kassa, '</div></header>')
     s = blok(s, 'VOETADVIES',
