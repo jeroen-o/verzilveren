@@ -35,6 +35,45 @@ def iso(peildatum):
     return f'{m.group(3)}-{MAANDEN.index(m.group(2).lower()) + 1:02d}-{int(m.group(1)):02d}'
 
 
+EXTERN_JS = ('<script id="extern-tabblad">\n'
+             '/* externe links altijd in een nieuw tabblad, ook links die later door het script worden gemaakt */\n'
+             "document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;"
+             "var u;try{u=new URL(a.href,location.href)}catch(x){return}"
+             "if(/^https?:$/.test(u.protocol)&&u.host!==location.host){a.target='_blank';"
+             "var r=(a.rel||'').split(/\\s+/);if(r.indexOf('noopener')<0)a.rel=(a.rel+' noopener').trim()}},true);\n"
+             '</script>\n')
+
+
+def extern_nieuw_tabblad(s):
+    """Externe links (buiten script- en style-blokken) openen in een nieuw tabblad; idempotent."""
+    def fix(m):
+        t = m.group(0)
+        href = re.search(r'href="([^"]*)"', t).group(1)
+        if not re.match(r'https?://', href) or href.startswith(SITE):
+            return t
+        if 'target=' in t:
+            t = re.sub(r'target="[^"]*"', 'target="_blank"', t)
+        else:
+            t = t[:-1] + ' target="_blank">'
+        if 'rel=' not in t:
+            t = t[:-1] + ' rel="noopener">'
+        return t
+    delen = re.split(r'(<script\b.*?</script>|<style\b.*?</style>)', s, flags=re.S)
+    for i in range(0, len(delen), 2):
+        delen[i] = re.sub(r'<a\b[^>]*href="[^"]*"[^>]*>', fix, delen[i])
+    s = ''.join(delen)
+    # menu: externe menulinks ook in een nieuw tabblad
+    s = s.replace("var a=link(x.u,x.t);a.target='';a.removeAttribute('rel');",
+                  "var a=link(x.u,x.t);if(/^https?:/.test(x.u)&&x.u.indexOf(location.host)<0){a.target='_blank';a.rel='noopener'}else{a.target='';a.removeAttribute('rel')}")
+    s = s.replace("merk.href=D.meta.site;var logo=", "merk.href=D.meta.site;if(/^https?:/.test(D.meta.site)&&D.meta.site.indexOf(location.host)<0){merk.target='_blank';merk.rel='noopener'}var logo=")
+    if 'id="extern-tabblad"' not in s:
+        anker = '<script src="assets/embed.js"></script>'
+        if anker not in s:
+            sys.exit('Gestopt: anker voor extern-tabblad-script niet gevonden')
+        s = s.replace(anker, EXTERN_JS + anker, 1)
+    return s
+
+
 def blok(s, naam, inhoud, anker, voor=True):
     """Vervang het blok tussen SEO-markers, of voeg het in bij anker.
     HTML-blokken gebruiken <!--SEO:naam-->, het CSS-blok /*SEO:CSS*/ (een HTML-commentaar breekt CSS)."""
@@ -244,6 +283,7 @@ select{max-width:100%}
         f'<meta name="twitter:image" content="{LOGO}">',
         f'<script type="application/ld+json">\n{ld}\n</script>'])
     s = blok(s, 'HEAD', head, '</head>')
+    s = extern_nieuw_tabblad(s)
     PAGE.write_text(s, encoding='utf-8')
 
     # ---- sitemap, robots, llms.txt ----
